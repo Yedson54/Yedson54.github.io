@@ -1,0 +1,85 @@
+# -----------------------------------------------------------------------------
+# Site identity
+# -----------------------------------------------------------------------------
+
+baseURL = "https://yedson54.github.io/"
+locale = "en-us"
+title = "Yedidia AGNIMO"
+
+# Generate public/robots.txt for search-engine crawlers.
+enableRobotsTXT = true
+
+
+# -----------------------------------------------------------------------------
+# Theme
+# -----------------------------------------------------------------------------
+
+theme = "PaperMod"
+
+[params]
+  # Enable production metadata such as canonical and Open Graph URLs.
+  env = "production"
+
+  # Follow the visitor's operating-system preference; PaperMod also provides
+  # a light/dark mode switch in the header.
+  defaultTheme = "auto"
+
+  # "posts" is the internal content section displayed publicly as "Blog".
+  # Content from this section is listed on the homepage.
+  mainSections = ["posts"]
+
+  # Article features.
+  ShowReadingTime = true
+  ShowToc = true
+  ShowCodeCopyButtons = true
+
+
+# -----------------------------------------------------------------------------
+# Homepage profile
+# -----------------------------------------------------------------------------
+
+[params.profileMode]
+  enabled = true
+  title = "Yedidia AGNIMO"
+  imageUrl = "/images/profile-jwebb-pillars-of-creation.webp"
+  imageWidth = 150
+  imageHeight = 150
+
+  [[params.profileMode.buttons]]
+    name = "Research"
+    url = "/research/"
+
+  [[params.profileMode.buttons]]
+    name = "Blog"
+    url = "/posts/"
+
+
+# -----------------------------------------------------------------------------
+# Main navigation
+# Lower weights appear first.
+# -----------------------------------------------------------------------------
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  name = "Research"
+  url = "/research/"
+  weight = 20
+
+[[menu.main]]
+  name = "Blog"
+  url = "/posts/"
+  weight = 30
+
+
+# -----------------------------------------------------------------------------
+# Build cache
+# Used locally and by the GitHub Actions workflow.
+# -----------------------------------------------------------------------------
+
+[caches]
+  [caches.images]
+    dir = ":cacheDir/images"
